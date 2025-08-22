@@ -1,22 +1,23 @@
 import React from "react";
 
-export type ColumnDefs = {
+export type ColumnDefs<T extends Record<string, React.ReactNode>> = {
     title: string;
 } & (
         | {
-            field: string;
+            field: keyof T;
         }
         | {
-            render: (rowData: Record<string, any>) => React.ReactNode;
+            // render: (rowData: Record<string, any>) => React.ReactNode;
+            render: (rowData: T) => React.ReactNode;
         }
     );
 
-const Table = ({
+const Table = <T extends Record<string, React.ReactNode>> ({
     columnDefs,
     data,
 }: {
-    columnDefs: ColumnDefs[];
-    data: Record<string, any>[];
+    columnDefs: ColumnDefs<T>[];
+    data: T[];
 }) => {
     return (
         <table className="min-w-full divide-y overflow-hidden rounded-lg divide-gray-800 shadow-lg">
